@@ -1,0 +1,98 @@
+/**
+ * Payload-First Security Test Specification for StudyBuddy MY Firestore Rules.
+ * Verifies the "Dirty Dozen" adversarial payloads against the Eight Pillars.
+ */
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '1. Identity Spoofing on Note Create',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/notes/note1',
+    payload: { ownerId: 'userB', title: 'Spoofed' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Cross-Tenant List Query',
+    actorUid: 'userA',
+    operation: 'list',
+    path: '/users/userB/notes',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unverified Email Write',
+    actorUid: 'userA',
+    emailVerified: false,
+    operation: 'create',
+    path: '/users/userA/courses/CSC248',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. PII Blanket Read on private/info',
+    actorUid: 'userB',
+    operation: 'get',
+    path: '/users/userA/private/info',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Shadow Field Injection (isAdmin)',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/public/profile',
+    payload: { uid: 'userA', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Document ID Poisoning',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/courses/bad$id!',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Client Timestamp Forgery',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/courses/CSC248',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Immutable ownerId Mutation on Update',
+    actorUid: 'userA',
+    operation: 'update',
+    path: '/users/userA/notes/note1',
+    payload: { ownerId: 'userB' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Immutable Quiz Attempt Tampering',
+    actorUid: 'userA',
+    operation: 'update',
+    path: '/users/userA/quizAttempts/attempt1',
+    payload: { percentage: 100 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Array Exhaustion (> 10 tags)',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/notes/note1',
+    payload: { tags: Array.from({ length: 15 }, (_, i) => `t${i}`) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Value Type Poisoning on SM-2 Flashcard',
+    actorUid: 'userA',
+    operation: 'update',
+    path: '/users/userA/flashcards/fc1',
+    payload: { easeFactor: 'invalid-string' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Orphaned Summary Subcollection Write',
+    actorUid: 'userA',
+    operation: 'create',
+    path: '/users/userA/notes/missing_note/summaries/v1',
+    expected: 'PERMISSION_DENIED',
+  },
+];

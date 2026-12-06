@@ -1,0 +1,6 @@
+{
+  "name": "StudyBuddy MY",
+  "description": "AI study companion for Malaysian university students featuring bilingual EN/BM summaries, SM-2 spaced repetition flashcards, exam-pattern quizzes, and note-grounded tutoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

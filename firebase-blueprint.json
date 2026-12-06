@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for an authenticated student or lecturer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII academic profile and UI preferences for StudyBuddy MY.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "program": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "university": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "semester": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "streakDays": { "type": "integer" },
+        "language": { "type": "string", "enum": ["EN", "BM"] },
+        "isDark": { "type": "boolean" },
+        "seededDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "program", "university", "semester", "streakDays", "language", "isDark", "seededDemo", "createdAt", "updatedAt"]
+    },
+    "CourseDoc": {
+      "title": "CourseDoc",
+      "description": "Enrolled Malaysian university course for a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lecturer": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "color": { "type": "string", "enum": ["primary", "secondary", "tertiary", "amber"] },
+        "mastery": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "lecturer", "color", "mastery", "createdAt", "updatedAt"]
+    },
+    "NoteDoc": {
+      "title": "NoteDoc",
+      "description": "Uploaded or pasted lecture note with grounded text chunks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "language": { "type": "string", "enum": ["EN", "BM", "Mixed"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "snippet": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "sourceFile": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "wordCount": { "type": "integer" },
+        "updatedAtLabel": { "type": "string", "maxLength": 32 },
+        "tags": { "type": "array" },
+        "flashcardCount": { "type": "integer" },
+        "chunks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "courseCode", "language", "title", "snippet", "content", "sourceFile", "wordCount", "updatedAtLabel", "tags", "flashcardCount", "chunks", "createdAt", "updatedAt"]
+    },
+    "SummaryDoc": {
+      "title": "SummaryDoc",
+      "description": "Saved bilingual EN/BM AI summary version for a specific note.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "date": { "type": "string", "maxLength": 32 },
+        "mode": { "type": "string", "enum": ["tldr", "detailed", "bullets", "exam"] },
+        "en": { "type": "object" },
+        "bm": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "noteId", "version", "date", "mode", "en", "bm", "createdAt", "updatedAt"]
+    },
+    "FlashcardDoc": {
+      "title": "FlashcardDoc",
+      "description": "Bilingual SM-2 spaced repetition flashcard belonging to a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "deckTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "questionEn": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "questionBm": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "answerEn": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "answerBm": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "explanationEn": { "type": "string", "maxLength": 2000 },
+        "explanationBm": { "type": "string", "maxLength": 2000 },
+        "repetitions": { "type": "integer" },
+        "intervalDays": { "type": "number" },
+        "easeFactor": { "type": "number" },
+        "dueAt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "noteId", "courseCode", "deckTitle", "topic", "difficulty", "questionEn", "questionBm", "answerEn", "answerBm", "explanationEn", "explanationBm", "repetitions", "intervalDays", "easeFactor", "dueAt", "createdAt", "updatedAt"]
+    },
+    "QuizAttemptDoc": {
+      "title": "QuizAttemptDoc",
+      "description": "Immutable record of a completed exam-pattern quiz attempt.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "courseCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "courseName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "quizTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "completedOn": { "type": "string", "maxLength": 32 },
+        "timeTakenSeconds": { "type": "integer" },
+        "scoreEarned": { "type": "integer" },
+        "scoreTotal": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "structuredAnswer": { "type": "string", "maxLength": 10000 },
+        "objectiveAnswers": { "type": "object" },
+        "rubricResults": { "type": "array" },
+        "partA": { "type": "array" },
+        "partB": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "courseCode", "courseName", "quizTitle", "completedOn", "timeTakenSeconds", "scoreEarned", "scoreTotal", "percentage", "weakTopics", "structuredAnswer", "objectiveAnswers", "rubricResults", "partA", "partB", "createdAt"]
+    },
+    "TutorMessageDoc": {
+      "title": "TutorMessageDoc",
+      "description": "Grounded Ask My Notes AI Tutor message.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "tutor"] },
+        "timestamp": { "type": "string", "maxLength": 32 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "foundInNotes": { "type": "boolean" },
+        "missingConcept": { "type": "string", "maxLength": 200 },
+        "citations": { "type": "array" },
+        "generalAnswer": { "type": "string", "maxLength": 12000 },
+        "showGeneralAnswer": { "type": "boolean" },
+        "activeStyle": { "type": "string", "enum": ["standard", "eli5", "example", "exam_tip"] },
+        "sourceQuestion": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "noteId", "role", "timestamp", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII record accessible only to the owning user."
+    },
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII profile and UI preferences for the owning user."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseDoc" },
+      "description": "Enrolled courses owned by the user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteDoc" },
+      "description": "Lecture notes owned by the user."
+    },
+    "/users/{userId}/notes/{noteId}/summaries/{versionId}": {
+      "schema": { "$ref": "#/entities/SummaryDoc" },
+      "description": "Saved bilingual AI summary versions scoped to a parent note."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardDoc" },
+      "description": "SM-2 flashcards owned by the user."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptDoc" },
+      "description": "Immutable exam-pattern quiz attempt records."
+    },
+    "/users/{userId}/tutorMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/TutorMessageDoc" },
+      "description": "Ask My Notes AI Tutor conversation history owned by the user."
+    }
+  }
+}

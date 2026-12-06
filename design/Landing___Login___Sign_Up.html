@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy MY — AI Study Companion for Malaysian University Students</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#1000a9",
+            "accent-amber": "#F59E0B",
+            "surface-container": "#171f33",
+            "secondary": "#4fdbc8",
+            "accent-rose": "#F43F5E",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed": "#71f8e4",
+            "error-container": "#93000a",
+            "surface-glass": "#1E293B",
+            "surface-container-high": "#222a3d",
+            "on-tertiary-fixed": "#002113",
+            "primary-fixed": "#e1e0ff",
+            "on-tertiary-container": "#000703",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c7c4d7",
+            "surface": "#0b1326",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-bright": "#31394d",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-surface": "#dae2fd",
+            "border-luminous": "#FFFFFF",
+            "tertiary-container": "#00885d",
+            "on-secondary-fixed": "#00201c",
+            "secondary-fixed-dim": "#4fdbc8",
+            "on-error": "#690005",
+            "on-tertiary": "#003824",
+            "primary-container": "#8083ff",
+            "background": "#0b1326",
+            "on-primary-fixed": "#07006c",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "secondary-container": "#04b4a2",
+            "surface-dim": "#0b1326",
+            "primary-fixed-dim": "#c0c1ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline": "#908fa0",
+            "error": "#ffb4ab",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#dae2fd",
+            "on-secondary-fixed-variant": "#005048",
+            "on-secondary": "#003731",
+            "on-primary-container": "#0d0096",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-container": "#003f38",
+            "surface-container-highest": "#2d3449",
+            "surface-variant": "#2d3449",
+            "tertiary": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen relative overflow-x-hidden antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-secondary-container/15 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-tertiary-container/15 blur-3xl"></div>
+</div>
+<header class="w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-border-luminous/15 backdrop-blur-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight block leading-none">StudyBuddy MY</span>
+<span class="font-label-sm text-label-sm text-secondary" data-i18n="tagline">MY University AI Companion</span>
+</div>
+</div>
+<div aria-label="Language toggle" class="flex items-center bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 rounded-full p-1 shadow-sm" role="group">
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-secondary text-on-secondary font-semibold" id="btn-lang-en" onclick="setLanguage('en')" type="button">
+        EN
+      </button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="btn-lang-bm" onclick="setLanguage('bm')" type="button">
+        BM
+      </button>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 lg:py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<section class="lg:col-span-7 space-y-8">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">auto_awesome</span>
+<span data-i18n="heroBadge">Built for Malaysian University Students</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile lg:font-display-lg lg:text-display-lg text-on-surface" data-i18n="heroTitle">
+            Master Your Lecture Notes in English &amp; Bahasa Malaysia.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl" data-i18n="heroSubtitle">
+            Turn dense PDFs, slides, and past-year papers into bilingual summaries, SM-2 spaced repetition flashcards, and exam-pattern quizzes—grounded strictly in your course materials.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="group p-5 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-1.5" data-i18n="feat1Title">Bilingual EN/BM Summaries</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="feat1Desc">
+              Instant side-by-side English and Bahasa Malaysia breakdowns of complex lecture slides and research papers.
+            </p>
+</div>
+<div class="group p-5 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">style</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-1.5" data-i18n="feat2Title">SM-2 Flashcards</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="feat2Desc">
+              Scientifically timed spaced repetition decks that adapt to your memory curve before finals week.
+            </p>
+</div>
+<div class="group p-5 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-tertiary/15 border border-tertiary/30 flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-1.5" data-i18n="feat3Title">Exam-Pattern Quizzes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="feat3Desc">
+              Practice with structured MCQs and short-answer questions modeled after Malaysian university exam formats.
+            </p>
+</div>
+<div class="group p-5 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-accent-amber/15 border border-accent-amber/30 flex items-center justify-center text-accent-amber mb-4">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-1.5" data-i18n="feat4Title">Grounded AI Tutor</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="feat4Desc">
+              Ask questions and get cited answers directly from your uploaded notes—never hallucinated web trivia.
+            </p>
+</div>
+</div>
+</section>
+<section class="lg:col-span-5">
+<div class="p-6 sm:p-8 rounded-xl bg-surface-glass/70 backdrop-blur-2xl border border-border-luminous/20 shadow-2xl space-y-6">
+<div class="grid grid-cols-2 p-1 rounded-lg bg-surface-container-lowest/70 border border-border-luminous/10">
+<button class="py-2 rounded-md font-label-md text-label-md transition-all duration-200 bg-primary-container text-on-primary-container font-semibold" data-i18n="loginTab" id="tab-login" onclick="switchAuthMode('login')" type="button">
+              Log In
+            </button>
+<button class="py-2 rounded-md font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" data-i18n="signupTab" id="tab-signup" onclick="switchAuthMode('signup')" type="button">
+              Sign Up
+            </button>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface" data-i18n="loginHeading" id="auth-heading">Welcome back</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="loginSubheading" id="auth-subheading">Sign in to continue your study streak.</p>
+</div>
+<form class="space-y-4" id="auth-form" onsubmit="handleAuthSubmit(event)">
+<div class="hidden space-y-1.5" id="fullname-field">
+<label class="block font-label-md text-label-md text-on-surface-variant" data-i18n="fullNameLabel" for="fullname">Full Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest/70 border border-border-luminous/15 text-on-surface placeholder-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="fullname" placeholder="Aina Sofea" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" data-i18n="emailLabel" for="email">University Email</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest/70 border border-border-luminous/15 text-on-surface placeholder-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="email" placeholder="aina.student@example.com" required="" type="email"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-md text-label-md text-on-surface-variant" data-i18n="passwordLabel" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline" data-i18n="forgotPassword" href="#" id="forgot-link">Forgot password?</a>
+</div>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest/70 border border-border-luminous/15 text-on-surface placeholder-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-title-md text-title-md transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20" id="auth-submit-btn" type="submit">
+<span data-i18n="loginButton">Log In</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</form>
+<div class="relative flex items-center py-1">
+<div class="flex-grow border-t border-outline-variant/40"></div>
+<span class="flex-shrink mx-3 font-label-sm text-label-sm text-outline" data-i18n="orDivider">OR</span>
+<div class="flex-grow border-t border-outline-variant/40"></div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-container-high/60 hover:bg-surface-bright/60 border border-border-luminous/15 text-on-surface font-body-md text-body-md transition-all duration-200 flex items-center justify-center gap-2.5" onclick="handleGoogleAuth()" type="button">
+<svg aria-hidden="true" class="w-4 h-4" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" fill="#34A853"></path>
+<path d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" fill="#EA4335"></path>
+</svg>
+<span data-i18n="googleButton">Continue with Google</span>
+</button>
+<div class="pt-4 border-t border-outline-variant/30 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">terminal</span>
+<span data-i18n="demoTitle">Demo Accounts (Dev Mode)</span>
+</span>
+<span class="font-label-sm text-label-sm text-tertiary hidden" id="demo-status">Filled!</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button class="px-2.5 py-2 rounded-lg bg-surface-container-lowest/60 hover:bg-surface-bright/50 border border-border-luminous/10 text-left transition-all duration-150" onclick="fillDemoAccount('aina.student@example.com', 'StudyBuddy123!')" type="button">
+<span class="block font-label-md text-label-md text-primary font-semibold">Student</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant truncate">aina.student@...</span>
+</button>
+<button class="px-2.5 py-2 rounded-lg bg-surface-container-lowest/60 hover:bg-surface-bright/50 border border-border-luminous/10 text-left transition-all duration-150" onclick="fillDemoAccount('faizal.lecturer@example.com', 'Lecturer123!')" type="button">
+<span class="block font-label-md text-label-md text-secondary font-semibold">Lecturer</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant truncate">faizal.lecturer@...</span>
+</button>
+<button class="px-2.5 py-2 rounded-lg bg-surface-container-lowest/60 hover:bg-surface-bright/50 border border-border-luminous/10 text-left transition-all duration-150" onclick="fillDemoAccount('admin@example.com', 'Admin123!')" type="button">
+<span class="block font-label-md text-label-md text-accent-amber font-semibold">Admin</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant truncate">admin@example.com</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-outline text-center flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+<span data-i18n="aiDisclaimer">AI-generated, verify with your lecturer</span>
+</p>
+</div>
+</section>
+</div>
+</main>
+<div class="fixed bottom-6 right-6 px-4 py-3 rounded-xl bg-surface-container-highest/90 backdrop-blur-xl border border-border-luminous/20 text-on-surface font-body-sm text-body-sm shadow-xl hidden items-center gap-2.5 z-50" id="toast">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span id="toast-message">Action completed</span>
+</div>
+<script>
+    const translations = {
+      en: {
+        tagline: "MY University AI Companion",
+        heroBadge: "Built for Malaysian University Students",
+        heroTitle: "Master Your Lecture Notes in English & Bahasa Malaysia.",
+        heroSubtitle: "Turn dense PDFs, slides, and past-year papers into bilingual summaries, SM-2 spaced repetition flashcards, and exam-pattern quizzes—grounded strictly in your course materials.",
+        feat1Title: "Bilingual EN/BM Summaries",
+        feat1Desc: "Instant side-by-side English and Bahasa Malaysia breakdowns of complex lecture slides and research papers.",
+        feat2Title: "SM-2 Flashcards",
+        feat2Desc: "Scientifically timed spaced repetition decks that adapt to your memory curve before finals week.",
+        feat3Title: "Exam-Pattern Quizzes",
+        feat3Desc: "Practice with structured MCQs and short-answer questions modeled after Malaysian university exam formats.",
+        feat4Title: "Grounded AI Tutor",
+        feat4Desc: "Ask questions and get cited answers directly from your uploaded notes—never hallucinated web trivia.",
+        loginTab: "Log In",
+        signupTab: "Sign Up",
+        loginHeading: "Welcome back",
+        loginSubheading: "Sign in to continue your study streak.",
+        signupHeading: "Create your account",
+        signupSubheading: "Start studying smarter with StudyBuddy MY.",
+        fullNameLabel: "Full Name",
+        emailLabel: "University Email",
+        passwordLabel: "Password",
+        forgotPassword: "Forgot password?",
+        loginButton: "Log In",
+        signupButton: "Create Account",
+        orDivider: "OR",
+        googleButton: "Continue with Google",
+        demoTitle: "Demo Accounts (Dev Mode)",
+        aiDisclaimer: "AI-generated, verify with your lecturer"
+      },
+      bm: {
+        tagline: "Rakan Belajar AI Universiti MY",
+        heroBadge: "Dibina untuk Pelajar Universiti Malaysia",
+        heroTitle: "Kuasai Nota Kuliah Anda dalam Bahasa Inggeris & Bahasa Malaysia.",
+        heroSubtitle: "Tukar PDF padat, slaid, dan kertas soalan tahun lepas kepada ringkasan dwibahasa, kad imbas ulangan berjarak SM-2, dan kuiz berpola peperiksaan—berdasarkan bahan kursus anda.",
+        feat1Title: "Ringkasan Dwibahasa EN/BM",
+        feat1Desc: "Pecahan segera Bahasa Inggeris dan Bahasa Malaysia secara bersebelahan untuk slaid kuliah dan kertas penyelidikan.",
+        feat2Title: "Kad Imbas SM-2",
+        feat2Desc: "Dek ulangan berjarak saintifik yang menyesuaikan diri dengan lengkung ingatan anda sebelum minggu peperiksaan.",
+        feat3Title: "Kuiz Pola Peperiksaan",
+        feat3Desc: "Berlatih dengan soalan aneka pilihan dan jawapan pendek mengikut format peperiksaan universiti Malaysia.",
+        feat4Title: "Tutor AI Berasaskan Nota",
+        feat4Desc: "Tanya soalan dan dapatkan jawapan bersumberkan nota yang dimuat naik—tiada maklumat rekaan.",
+        loginTab: "Log Masuk",
+        signupTab: "Daftar",
+        loginHeading: "Selamat kembali",
+        loginSubheading: "Log masuk untuk meneruskan sesi belajar anda.",
+        signupHeading: "Cipta akaun anda",
+        signupSubheading: "Mula belajar dengan lebih bijak bersama StudyBuddy MY.",
+        fullNameLabel: "Nama Penuh",
+        emailLabel: "E-mel Universiti",
+        passwordLabel: "Kata Laluan",
+        forgotPassword: "Lupa kata laluan?",
+        loginButton: "Log Masuk",
+        signupButton: "Cipta Akaun",
+        orDivider: "ATAU",
+        googleButton: "Teruskan dengan Google",
+        demoTitle: "Akaun Demo (Mod Pembangun)",
+        aiDisclaimer: "Dijana oleh AI, sahkan dengan pensyarah anda"
+      }
+    };
+
+    let currentLang = 'en';
+    let currentMode = 'login';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnBm = document.getElementById('btn-lang-bm');
+
+      if (lang === 'en') {
+        btnEn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-secondary text-on-secondary font-semibold";
+        btnBm.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+      } else {
+        btnBm.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-secondary text-on-secondary font-semibold";
+        btnEn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      switchAuthMode(currentMode);
+    }
+
+    function switchAuthMode(mode) {
+      currentMode = mode;
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const fullNameField = document.getElementById('fullname-field');
+      const forgotLink = document.getElementById('forgot-link');
+      const heading = document.getElementById('auth-heading');
+      const subheading = document.getElementById('auth-subheading');
+      const submitBtnText = document.querySelector('#auth-submit-btn span[data-i18n]');
+
+      if (mode === 'login') {
+        tabLogin.className = "py-2 rounded-md font-label-md text-label-md transition-all duration-200 bg-primary-container text-on-primary-container font-semibold";
+        tabSignup.className = "py-2 rounded-md font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+        fullNameField.classList.add('hidden');
+        forgotLink.classList.remove('hidden');
+        heading.textContent = translations[currentLang].loginHeading;
+        subheading.textContent = translations[currentLang].loginSubheading;
+        submitBtnText.textContent = translations[currentLang].loginButton;
+      } else {
+        tabSignup.className = "py-2 rounded-md font-label-md text-label-md transition-all duration-200 bg-primary-container text-on-primary-container font-semibold";
+        tabLogin.className = "py-2 rounded-md font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+        fullNameField.classList.remove('hidden');
+        forgotLink.classList.add('hidden');
+        heading.textContent = translations[currentLang].signupHeading;
+        subheading.textContent = translations[currentLang].signupSubheading;
+        submitBtnText.textContent = translations[currentLang].signupButton;
+      }
+    }
+
+    function fillDemoAccount(email, password) {
+      if (currentMode !== 'login') {
+        switchAuthMode('login');
+      }
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = password;
+      const status = document.getElementById('demo-status');
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2000);
+      showToast(`Demo account filled: ${email}`);
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const action = currentMode === 'login' ? 'Signed in' : 'Account created';
+      showToast(`${action} as ${email}`);
+    }
+
+    function handleGoogleAuth() {
+      showToast("Connecting to Google OAuth...");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+</body></html>

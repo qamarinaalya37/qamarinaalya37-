@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy MY — AI Summary: Java: Linked List vs ArrayList (CSC248)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#1000a9",
+            "accent-amber": "#F59E0B",
+            "surface-container": "#171f33",
+            "secondary": "#4fdbc8",
+            "accent-rose": "#F43F5E",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed": "#71f8e4",
+            "error-container": "#93000a",
+            "surface-glass": "#1E293B",
+            "surface-container-high": "#222a3d",
+            "on-tertiary-fixed": "#002113",
+            "primary-fixed": "#e1e0ff",
+            "on-tertiary-container": "#000703",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c7c4d7",
+            "surface": "#0b1326",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-bright": "#31394d",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-surface": "#dae2fd",
+            "border-luminous": "#FFFFFF",
+            "tertiary-container": "#00885d",
+            "on-secondary-fixed": "#00201c",
+            "secondary-fixed-dim": "#4fdbc8",
+            "on-error": "#690005",
+            "on-tertiary": "#003824",
+            "primary-container": "#8083ff",
+            "background": "#0b1326",
+            "on-primary-fixed": "#07006c",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "secondary-container": "#04b4a2",
+            "surface-dim": "#0b1326",
+            "primary-fixed-dim": "#c0c1ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline": "#908fa0",
+            "error": "#ffb4ab",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#dae2fd",
+            "on-secondary-fixed-variant": "#005048",
+            "on-secondary": "#003731",
+            "on-primary-container": "#0d0096",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-container": "#003f38",
+            "surface-container-highest": "#2d3449",
+            "surface-variant": "#2d3449",
+            "tertiary": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .glass-panel-elevated {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden selection:bg-primary/30 selection:text-on-surface">
+<!-- Ambient Background Gradients -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full bg-primary-container/15 blur-[120px]"></div>
+<div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-secondary/10 blur-[120px]"></div>
+<div class="absolute -bottom-40 left-1/3 w-[520px] h-[520px] rounded-full bg-tertiary/10 blur-[120px]"></div>
+</div>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-surface-glass/60 dark:bg-surface-glass/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-space-lg h-16 max-w-7xl mx-auto">
+<!-- Left: Brand & Search -->
+<div class="flex items-center gap-6">
+<a class="flex items-center gap-2.5 font-headline-md text-headline-md text-on-surface dark:text-on-surface tracking-tight font-bold" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">auto_stories</span>
+</span>
+<span>StudyBuddy MY</span>
+</a>
+<div class="hidden md:flex items-center relative w-72">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest/60 border border-border-luminous/15 rounded-lg pl-9 pr-3 py-1.5 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-200" placeholder="Search notes, CSC248, formulas..." type="text"/>
+</div>
+</div>
+<!-- Right: Disclaimer pill, EN / BM toggle, Dark Mode, Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-amber/10 border border-accent-amber/30 text-accent-amber font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span>AI-generated, verify with your lecturer</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high/70 border border-border-luminous/15 font-label-md text-label-md text-secondary dark:text-secondary font-bold hover:bg-surface-bright/40 transition-all duration-200" id="topLangToggle" onclick="toggleLanguage()">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+<span>EN / BM</span>
+</button>
+<button aria-label="Toggle theme" class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant/30">
+<img alt="Aina Sofea, Diploma in IT" class="w-8 h-8 rounded-full object-cover border border-primary/40" data-alt="Portrait of Aina Sofea, a Malaysian female university student in her early twenties wearing a neat modern hijab and smart casual attire, smiling warmly in a softly lit study environment with cool slate-navy and subtle indigo-teal ambient tones matching a glassmorphic dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoS-ZcS4wRdtrqA5ngk_mCrI5B_Vxs3msnNvkpvYE4CweTjtQ1ERgjfCYVrI5kSjYcg9hvZ0S3IYioTHmRZD6E2-13cvktRt8EGJuMa3H64MfJM0jkVHAJm1WR_RJ6JhF-mySSDW8Ibvl1ItSCostC46pHrqgVMPO1jFYMEtKiVFR0762I4nf2ivga0r9RM8ud9mSIdGQIWYlSixnCPZ3LG9o2biilG1dAzAsswrw"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen max-w-7xl mx-auto">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex fixed left-0 top-16 bottom-0 w-64 bg-surface-glass/60 dark:bg-surface-glass/60 backdrop-blur-xl border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-md dark:shadow-none z-30">
+<div class="flex flex-col justify-between p-space-md h-full w-full">
+<div class="space-y-6">
+<!-- Profile Header -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low/60 border border-border-luminous/10">
+<img alt="Aina Sofea, Diploma in IT" class="w-10 h-10 rounded-full object-cover border border-primary/40" data-alt="Portrait of Aina Sofea, a Malaysian female university student in her early twenties wearing a neat modern hijab and smart casual attire, smiling warmly in a softly lit study environment with cool slate-navy and subtle indigo-teal ambient tones matching a glassmorphic dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVFXbK4Z1on8l_AMcjJSJKM0YHpe3fGBW7eJHHN9K1RlthLDq3hQ1T2xdqz7Ud4684naAu-Lxw3No2JYuvFBTwyeqcXsOlokuVYhKCcSa528BAAEUO0Bx1WfuorCCFKIxykoypojTUzGS8gL32gHhru--h9ujzgQ7-uqhniwluLdHzsNXgEX-FbBM6hEaZxQs9NP8hiZoM8X0paulfYz1gWE96xCBL7XszRDUuYc4"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Aina Sofea</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Diploma in IT</p>
+</div>
+</div>
+<!-- Navigation Tabs (Notes Library is Active) -->
+<nav aria-label="Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-primary dark:text-primary font-bold border-l-2 border-primary dark:border-primary pl-3 bg-primary/10 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span>Notes Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">style</span>
+<span>Flashcards</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>Quizzes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Ask My Notes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-3 rounded-xl bg-surface-container-low/70 border border-border-luminous/10">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-secondary">SEMESTER 4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">14/05/2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">CSC248 • Data Structures</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:pl-64 p-space-lg space-y-6 w-full">
+<!-- Breadcrumb & Header -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span>Notes Library</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm">CSC248</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">AI Summary</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Java: Linked List vs ArrayList</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last updated 14/05/2025 • Source: Lecture_06_Linear_Structures.pdf (24 pages)</p>
+</div>
+<!-- Action Controls: Version History & Export -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Version History Selector -->
+<div class="relative">
+<select class="appearance-none bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 rounded-lg pl-3.5 pr-9 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer" id="versionSelect" onchange="handleVersionChange(this.value)">
+<option class="bg-surface-container text-on-surface" value="v3">v3 Latest (14/05/2025)</option>
+<option class="bg-surface-container text-on-surface" value="v2">v2 (12/05/2025)</option>
+<option class="bg-surface-container text-on-surface" value="v1">v1 (10/05/2025)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Export Markdown -->
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-glass/60 backdrop-blur-md border border-border-luminous/15 hover:border-border-luminous/30 hover:bg-surface-bright/40 font-label-md text-label-md text-on-surface transition-all duration-200" onclick="showToast('Exported as CSC248_LinkedList_vs_ArrayList.md')">
+<span class="material-symbols-outlined text-[18px] text-secondary">markdown</span>
+<span>Export Markdown</span>
+</button>
+<!-- Export PDF -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-bold hover:opacity-90 shadow-sm font-label-md text-label-md transition-all duration-200" onclick="showToast('Exported as CSC248_LinkedList_vs_ArrayList.pdf')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</div>
+<!-- AI Disclaimer Banner -->
+<div class="glass-panel rounded-xl px-4 py-3 border-l-4 border-l-accent-amber flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-accent-amber/15 text-accent-amber flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface text-[14px]">AI-generated, verify with your lecturer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">This summary was synthesized from your CSC248 lecture slides. Always cross-check Big-O edge cases with your lecturer's rubric.</p>
+</div>
+</div>
+<span class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-accent-amber/10 text-accent-amber border border-accent-amber/25 font-label-sm text-label-sm shrink-0">Gemini 2.5 Academic</span>
+</div>
+<!-- Mode Switcher & Output Language Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Mode Switcher Tabs -->
+<div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl glass-panel">
+<button class="mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" onclick="switchMode('tldr', this)">Short TL;DR</button>
+<button class="mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container/25 text-primary border border-primary/30 font-semibold transition-all duration-200" onclick="switchMode('detailed', this)">Detailed</button>
+<button class="mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" onclick="switchMode('bullets', this)">Bullet Points</button>
+<button class="mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" onclick="switchMode('exam', this)">Exam-Focused</button>
+</div>
+<!-- EN / BM Output Language Toggle -->
+<div class="flex items-center gap-2.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Output Language:</span>
+<div class="inline-flex items-center p-1 rounded-full glass-panel">
+<button class="px-3.5 py-1 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-bold transition-all duration-200" id="btnEN" onclick="setLanguage('EN')">EN</button>
+<button class="px-3.5 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" id="btnBM" onclick="setLanguage('BM')">BM</button>
+</div>
+</div>
+</div>
+<!-- Two-Column Glassmorphic Workspace -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Main Glass Panel: Structured Summary (8 cols) -->
+<section class="xl:col-span-8 glass-panel rounded-xl p-6 space-y-6">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">summarize</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="summaryTitle">Detailed Architectural &amp; Complexity Summary</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm" id="modeBadge">Detailed Mode • EN</span>
+</div>
+<!-- Summary Content Container -->
+<div class="space-y-6" id="summaryContent">
+<!-- Section 1 -->
+<div class="space-y-2.5">
+<h3 class="font-title-md text-title-md text-secondary flex items-center gap-2">
+<span class="w-1.5 h-5 rounded-full bg-secondary"></span>
+<span data-bm="1. Seni Bina Memori Teras" data-en="1. Core Memory Architecture">1. Core Memory Architecture</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface/90 leading-relaxed" data-bm="Kedua-dua ArrayList dan LinkedList melaksanakan antara muka java.util.List, tetapi struktur data asasnya menghasilkan profil prestasi yang berbeza. ArrayList menggunakan tatasusunan dinamik bersebelahan yang mengubah saiz sebanyak 50% apabila kapasiti penuh, manakala LinkedList menggunakan rantaian nod berpaut dua." data-en="Both ArrayList and LinkedList implement the java.util.List interface, but their underlying data structures dictate vastly different performance profiles. ArrayList uses a contiguous dynamic array that resizes by 50% when capacity is exceeded, whereas LinkedList uses a doubly-linked node chain where each node stores data plus prev and next object references.">
+                Both <code class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-body-sm">ArrayList</code> and <code class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-body-sm">LinkedList</code> implement the <code class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-body-sm">java.util.List</code> interface, but their underlying data structures dictate vastly different performance profiles. <strong class="text-on-surface">ArrayList</strong> uses a contiguous dynamic array that resizes by 50% when capacity is exceeded, whereas <strong class="text-on-surface">LinkedList</strong> uses a doubly-linked node chain where each node stores data plus <code class="text-tertiary">prev</code> and <code class="text-tertiary">next</code> object references.
+              </p>
+</div>
+<!-- Formulas & Complexity Box -->
+<div class="rounded-xl bg-surface-container-lowest/70 border border-border-luminous/12 p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Time &amp; Space Complexity Formulas</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Big-O Notation</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-body-sm text-body-sm">
+<div class="p-3 rounded-lg bg-surface-container/60 border border-outline-variant/30">
+<p class="font-semibold text-primary mb-1">ArrayList</p>
+<p class="text-on-surface-variant">Random Access: <span class="text-tertiary font-mono font-semibold">T(n) = O(1)</span></p>
+<p class="text-on-surface-variant">Insert / Delete (Middle): <span class="text-accent-amber font-mono font-semibold">T(n) = O(n)</span></p>
+<p class="text-on-surface-variant">Memory: <span class="text-on-surface font-mono">S(n) = n × ref_size</span></p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60 border border-outline-variant/30">
+<p class="font-semibold text-secondary mb-1">LinkedList</p>
+<p class="text-on-surface-variant">Random Access: <span class="text-accent-rose font-mono font-semibold">T(n) = O(n)</span></p>
+<p class="text-on-surface-variant">Insert / Delete (Ends): <span class="text-tertiary font-mono font-semibold">T(n) = O(1)</span></p>
+<p class="text-on-surface-variant">Memory: <span class="text-on-surface font-mono">S(n) = n × (data + 2×ptr)</span></p>
+</div>
+</div>
+</div>
+<!-- Section 2 -->
+<div class="space-y-2.5">
+<h3 class="font-title-md text-title-md text-secondary flex items-center gap-2">
+<span class="w-1.5 h-5 rounded-full bg-secondary"></span>
+<span data-bm="2. Bila Perlu Memilih Setiap Satu dalam CSC248" data-en="2. When to Choose Which in CSC248">2. When to Choose Which in CSC248</span>
+</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface/90 list-disc list-inside">
+<li><strong class="text-on-surface">Use ArrayList</strong> when your application performs frequent index-based lookups (<code class="text-primary">get(i)</code>) and iterates sequentially with minimal mid-list insertions.</li>
+<li><strong class="text-on-surface">Use LinkedList</strong> when implementing a <strong class="text-tertiary">FIFO Queue</strong> (<code class="text-tertiary">offer()</code> / <code class="text-tertiary">poll()</code>) or <strong class="text-tertiary">LIFO Stack</strong> (<code class="text-tertiary">push()</code> / <code class="text-tertiary">pop()</code>) with frequent head/tail mutations.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Right-Hand Glass Panel: Key Terms & Definitions (4 cols) -->
+<aside class="xl:col-span-4 glass-panel rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">dictionary</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Key Terms &amp; Definitions</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary border border-secondary/30 font-label-sm text-label-sm">5 Terms</span>
+</div>
+<div class="space-y-3">
+<!-- Term 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 hover:border-primary/40 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-primary">ArrayList</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">Dynamic Array</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Resizable array implementation of the List interface offering fast random access and cache-friendly contiguous memory.</p>
+</div>
+<!-- Term 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 hover:border-secondary/40 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-secondary">LinkedList</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">Doubly-Linked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Node-based linear structure implementing List and Deque, enabling O(1) insertions and deletions at both ends.</p>
+</div>
+<!-- Term 3 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 hover:border-tertiary/40 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-tertiary">O(1) Access</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm">Constant Time</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct memory offset calculation (<code class="text-on-surface">base + i × size</code>) allowing ArrayList to retrieve any index in constant time.</p>
+</div>
+<!-- Term 4 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 hover:border-primary/40 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-on-surface">FIFO Queue</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-bright text-on-surface-variant font-label-sm text-label-sm">First-In First-Out</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Queue discipline where elements are enqueued at the tail and dequeued from the head, ideal for LinkedList.</p>
+</div>
+<!-- Term 5 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 hover:border-primary/40 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-on-surface">LIFO Stack</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-bright text-on-surface-variant font-label-sm text-label-sm">Last-In First-Out</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stack discipline where the most recently pushed element is popped first; supported via LinkedList's Deque methods.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl glass-panel-elevated text-on-surface font-body-sm text-body-sm" id="toast">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span id="toastMsg">Action completed</span>
+</div>
+<script>
+    let currentLang = 'EN';
+    let currentMode = 'detailed';
+
+    const modeLabels = {
+      tldr: 'Short TL;DR',
+      detailed: 'Detailed',
+      bullets: 'Bullet Points',
+      exam: 'Exam-Focused'
+    };
+
+    function switchMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(el => {
+        el.className = 'mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200';
+      });
+      btn.className = 'mode-tab px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container/25 text-primary border border-primary/30 font-semibold transition-all duration-200';
+      document.getElementById('modeBadge').textContent = `${modeLabels[mode]} Mode • ${currentLang}`;
+      showToast(`Switched to ${modeLabels[mode]} summary`);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEN = document.getElementById('btnEN');
+      const btnBM = document.getElementById('btnBM');
+      if (lang === 'EN') {
+        btnEN.className = 'px-3.5 py-1 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-bold transition-all duration-200';
+        btnBM.className = 'px-3.5 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200';
+      } else {
+        btnBM.className = 'px-3.5 py-1 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-bold transition-all duration-200';
+        btnEN.className = 'px-3.5 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200';
+      }
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = lang === 'EN' ? el.getAttribute('data-en') : el.getAttribute('data-bm');
+      });
+      document.getElementById('modeBadge').textContent = `${modeLabels[currentMode]} Mode • ${currentLang}`;
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'EN' ? 'BM' : 'EN');
+    }
+
+    function handleVersionChange(val) {
+      showToast(`Loaded summary ${val.toUpperCase()}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+  </script>
+</body></html>

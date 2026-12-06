@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy MY — Student Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#1000a9",
+            "accent-amber": "#F59E0B",
+            "surface-container": "#171f33",
+            "secondary": "#4fdbc8",
+            "accent-rose": "#F43F5E",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed": "#71f8e4",
+            "error-container": "#93000a",
+            "surface-glass": "#1E293B",
+            "surface-container-high": "#222a3d",
+            "on-tertiary-fixed": "#002113",
+            "primary-fixed": "#e1e0ff",
+            "on-tertiary-container": "#000703",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c7c4d7",
+            "surface": "#0b1326",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-bright": "#31394d",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-surface": "#dae2fd",
+            "border-luminous": "#FFFFFF",
+            "tertiary-container": "#00885d",
+            "on-secondary-fixed": "#00201c",
+            "secondary-fixed-dim": "#4fdbc8",
+            "on-error": "#690005",
+            "on-tertiary": "#003824",
+            "primary-container": "#8083ff",
+            "background": "#0b1326",
+            "on-primary-fixed": "#07006c",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "secondary-container": "#04b4a2",
+            "surface-dim": "#0b1326",
+            "primary-fixed-dim": "#c0c1ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline": "#908fa0",
+            "error": "#ffb4ab",
+            "primary": "#c0c1ff",
+            "outline-variant": "#464554",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#dae2fd",
+            "on-secondary-fixed-variant": "#005048",
+            "on-secondary": "#003731",
+            "on-primary-container": "#0d0096",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-container": "#003f38",
+            "surface-container-highest": "#2d3449",
+            "surface-variant": "#2d3449",
+            "tertiary": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Ambient Glassmorphism Backdrop Gradients -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 right-0 w-[32rem] h-[32rem] rounded-full bg-secondary-container/10 blur-3xl"></div>
+<div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-tertiary-container/10 blur-3xl"></div>
+</div>
+<!-- Persistent SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-glass/60 dark:bg-surface-glass/60 backdrop-blur-xl border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-md dark:shadow-none z-30 flex flex-col justify-between p-space-md">
+<div>
+<!-- Brand Anchor -->
+<div class="flex items-center gap-space-sm px-3 py-space-sm mb-space-lg">
+<div class="w-9 h-9 rounded-xl bg-primary-container/20 border border-border-luminous/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">StudyBuddy MY</span>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Main Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-primary dark:text-primary font-bold border-l-2 border-primary dark:border-primary pl-3 bg-surface-bright/30 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md" data-i18n="nav_dashboard">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="font-label-md text-label-md" data-i18n="nav_notes">Notes Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span class="font-label-md text-label-md" data-i18n="nav_flashcards">Flashcards</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+<span class="font-label-md text-label-md" data-i18n="nav_quizzes">Quizzes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-md text-label-md" data-i18n="nav_ask">Ask My Notes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-md text-label-md" data-i18n="nav_courses">My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-bright/40 dark:hover:bg-surface-bright/40 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md" data-i18n="nav_settings">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Student Profile Footer -->
+<div class="p-3 rounded-xl bg-surface-container-low/70 border border-border-luminous/10 flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-border-luminous/20 shrink-0" data-alt="Aina Sofea, a young Malaysian female university student in her early twenties wearing a neat modern hijab and casual smart attire, smiling warmly in a softly lit modern study lounge. The portrait features a calm, academic atmosphere with deep slate-navy and indigo ambient background lighting, matching a sleek glassmorphism dark-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrxTcF9djG8qB4p3uV859fd_1kWfCTVAXBZsvvlex3gkcok8zfCn_DnsgNr2JmFzLKFmHAj_RWt5kgZqgAKBxsg1Ox9Ex5FJ-9TPDIY3BuwgzfaSsAij0N4DW71apR8wtgP_UHuik9PKN0hQubI6R9e4Jyf-NUJujSqJZ972MI9jH3K-ZQOXqd_vAo7oVF5PqMlAZfKShEZd3fY6WrySMKoanr608veAcclKdNkSU"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Aina Sofea</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Diploma in IT</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="pl-64 relative z-10 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface-glass/60 dark:bg-surface-glass/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-space-lg h-16 max-w-7xl mx-auto gap-4">
+<!-- Search Bar on Left -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 rounded-lg bg-surface-container-lowest/70 border border-border-luminous/15 text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all duration-200" placeholder="Search notes, CSC248, ICT200..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- AI-generated disclaimer badge -->
+<div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-amber/10 border border-accent-amber/25 text-accent-amber">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI-generated, verify with your lecturer</span>
+</div>
+<!-- EN / BM Toggle -->
+<div aria-label="Language Toggle" class="flex items-center p-0.5 rounded-full bg-surface-container-lowest/80 border border-border-luminous/15" role="group">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container font-semibold transition-all duration-200" id="btn-en" onclick="setLanguage('en')">EN</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" id="btn-bm" onclick="setLanguage('bm')">BM</button>
+</div>
+<!-- Dark Mode Icon Action -->
+<button aria-label="Toggle theme" class="w-9 h-9 rounded-lg bg-surface-container-low/70 border border-border-luminous/15 flex items-center justify-center text-on-surface-variant hover:bg-surface-bright/40 hover:text-on-surface transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-space-lg py-space-lg space-y-space-lg">
+<!-- Top Bento Row: Welcome Banner + Due Flashcards Today -->
+<section class="grid grid-cols-12 gap-space-lg">
+<!-- Welcome Banner (8 cols) -->
+<div class="col-span-12 lg:col-span-8 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-lg flex flex-col justify-between relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-64 bg-primary-container/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<div class="flex flex-wrap items-start justify-between gap-4 relative z-10">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary/20 text-primary mb-3">
+<span class="material-symbols-outlined text-[15px]">school</span>
+<span class="font-label-sm text-label-sm">Universiti Contoh Malaysia • Diploma in Information Technology</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface" data-i18n="welcome_title">Welcome back, Aina Sofea!</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" data-i18n="welcome_sub">Ready to review your lecture notes? Today is 14/05/2025.</p>
+</div>
+<!-- 5-Day Study Streak Badge -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-low/80 border border-accent-amber/25">
+<div class="w-10 h-10 rounded-lg bg-accent-amber/15 flex items-center justify-center text-accent-amber">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface">5-Day Streak</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="streak_sub">Keep it going!</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats Strip -->
+<div class="grid grid-cols-3 gap-4 mt-space-lg pt-4 border-t border-border-luminous/10 relative z-10">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="stat_courses">Active Courses</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">5 Subjects</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="stat_notes">Notes Summarised</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">24 Notes</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="stat_updated">Last Synced</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">14/05/2025</p>
+</div>
+</div>
+</div>
+<!-- Due Flashcards Today Card (4 cols) -->
+<div class="col-span-12 lg:col-span-4 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-lg flex flex-col justify-between hover:border-border-luminous/25 transition-all duration-200">
+<div class="flex items-start justify-between">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm mb-2">
+<span class="material-symbols-outlined text-[14px]">style</span>
+<span data-i18n="flashcards_tag">Spaced Repetition</span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="flashcards_title">Due Flashcards Today</h2>
+</div>
+<span class="font-display-lg text-display-lg text-secondary">12</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-3" data-i18n="flashcards_desc">12 cards due across CSC248 (Data Structures) and ICT200 (Database Design).</p>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md flex items-center justify-center gap-2 hover:bg-primary transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span data-i18n="flashcards_cta">Start Review Session</span>
+</button>
+</div>
+</section>
+<!-- Quick Actions Row -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-3" data-i18n="quick_actions">Quick Actions</h2>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+<button class="group p-space-md rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 hover:bg-surface-bright/40 flex items-center gap-3 text-left transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" data-i18n="qa_upload">Upload PDF/Image</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lecture slides &amp; scans</p>
+</div>
+</button>
+<button class="group p-space-md rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 hover:bg-surface-bright/40 flex items-center gap-3 text-left transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">content_paste</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" data-i18n="qa_paste">Paste Note</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quick text import</p>
+</div>
+</button>
+<button class="group p-space-md rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 hover:bg-surface-bright/40 flex items-center gap-3 text-left transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" data-i18n="qa_summarise">Summarise</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI key takeaways</p>
+</div>
+</button>
+<button class="group p-space-md rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 hover:border-border-luminous/25 hover:bg-surface-bright/40 flex items-center gap-3 text-left transition-all duration-200">
+<div class="w-10 h-10 rounded-lg bg-accent-amber/15 text-accent-amber flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" data-i18n="qa_quiz">Take Quiz</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Test your mastery</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Bottom Bento Row: Recent Notes Grid + Quiz Score & Mastery Progress Chart -->
+<section class="grid grid-cols-12 gap-space-lg">
+<!-- Recent Notes Grid (7 cols) -->
+<div class="col-span-12 lg:col-span-7 space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface" data-i18n="recent_notes">Recent Notes</h2>
+<a class="font-label-md text-label-md text-primary hover:underline" data-i18n="view_all" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Note 1: CSC248 -->
+<article class="rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-md flex flex-col justify-between hover:border-border-luminous/25 transition-all duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">CSC248</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">14/05/2025</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Java: Linked List vs ArrayList</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Time complexity comparison for insertion, deletion, and random access in Java Collections.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-luminous/10 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm text-secondary">8 Flashcards</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</article>
+<!-- Note 2: ICT200 -->
+<article class="rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-md flex flex-col justify-between hover:border-border-luminous/25 transition-all duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">ICT200</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12/05/2025</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">ERD Basics: Entities, Relationships, Keys</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Primary vs foreign keys, cardinality ratios (1:1, 1:M, M:N), and weak entities.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-luminous/10 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm text-secondary">12 Flashcards</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</article>
+<!-- Note 3: LCC113 -->
+<article class="rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-md flex flex-col justify-between hover:border-border-luminous/25 transition-all duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">LCC113</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10/05/2025</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Nota Penulisan Hujah</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Struktur perenggan deduktif, bukti empirikal, dan teknik penyampaian hujah akademik.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-luminous/10 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm text-secondary">5 Flashcards</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</article>
+</div>
+</div>
+<!-- Quiz Score & Mastery Progress Chart (5 cols) -->
+<div class="col-span-12 lg:col-span-5 rounded-xl bg-surface-glass/60 backdrop-blur-xl border border-border-luminous/15 p-space-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface" data-i18n="mastery_title">Quiz Score &amp; Mastery</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Overall average: 84%</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">+6% this week</span>
+</div>
+<!-- Progress Bars by Subject -->
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1.5">
+<span class="text-on-surface">CSC248 • Data Structures</span>
+<span class="text-primary font-semibold">88%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-[88%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1.5">
+<span class="text-on-surface">ICT200 • Database Design</span>
+<span class="text-secondary font-semibold">82%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full rounded-full bg-secondary-container w-[82%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1.5">
+<span class="text-on-surface">LCC113 • Academic Writing</span>
+<span class="text-tertiary font-semibold">79%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container w-[79%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border-luminous/10 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Last quiz: 13/05/2025</span>
+<span class="text-tertiary font-medium">3 Quizzes Completed</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const translations = {
+      en: {
+        welcome_title: "Welcome back, Aina Sofea!",
+        welcome_sub: "Ready to review your lecture notes? Today is 14/05/2025.",
+        streak_sub: "Keep it going!",
+        flashcards_tag: "Spaced Repetition",
+        flashcards_title: "Due Flashcards Today",
+        flashcards_desc: "12 cards due across CSC248 (Data Structures) and ICT200 (Database Design).",
+        flashcards_cta: "Start Review Session",
+        quick_actions: "Quick Actions",
+        qa_upload: "Upload PDF/Image",
+        qa_paste: "Paste Note",
+        qa_summarise: "Summarise",
+        qa_quiz: "Take Quiz",
+        recent_notes: "Recent Notes",
+        view_all: "View all",
+        mastery_title: "Quiz Score & Mastery"
+      },
+      bm: {
+        welcome_title: "Selamat kembali, Aina Sofea!",
+        welcome_sub: "Bersedia untuk mengulang kaji nota kuliah? Hari ini 14/05/2025.",
+        streak_sub: "Teruskan usaha!",
+        flashcards_tag: "Ulangan Berjarak",
+        flashcards_title: "Kad Imbasan Hari Ini",
+        flashcards_desc: "12 kad perlu diulang kaji untuk CSC248 dan ICT200.",
+        flashcards_cta: "Mula Sesi Ulang Kaji",
+        quick_actions: "Tindakan Pantas",
+        qa_upload: "Muat Naik PDF/Imej",
+        qa_paste: "Tampal Nota",
+        qa_summarise: "Ringkaskan",
+        qa_quiz: "Jawab Kuiz",
+        recent_notes: "Nota Terkini",
+        view_all: "Lihat semua",
+        mastery_title: "Skor Kuiz & Penguasaan"
+      }
+    };
+
+    function setLanguage(lang) {
+      const btnEn = document.getElementById('btn-en');
+      const btnBm = document.getElementById('btn-bm');
+
+      if (lang === 'en') {
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container font-semibold transition-all duration-200";
+        btnBm.className = "px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200";
+      } else {
+        btnBm.className = "px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container font-semibold transition-all duration-200";
+        btnEn.className = "px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200";
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+  </script>
+</body></html>
